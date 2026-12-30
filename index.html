@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelvin Barbosa da Silva — Logística, Operações e Transportes</title>
+<meta name="description" content="Quase 10 anos de logística, do chão da operação à análise. Faço o estoque bater com o sistema, organizo processos sem padrão e mostro em números onde a operação perde.">
+<meta property="og:title" content="Kelvin Barbosa da Silva — Logística, Operações e Transportes">
+<meta property="og:description" content="Do chão da operação à análise: indicadores, processos e ferramentas com IA.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101418;--bg2:#171D23;--petrol:#0C2B30;--teal:#146B73;--teal2:#2A9D8F;
+  --amber:#D9A441;--tx:#EDEFF1;--tx2:#A7B0B8;--line:#263039;
+  --h:'Archivo',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.in{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--h);line-height:1.12;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;max-width:24ch}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 14px}
+.eyebrow{font:500 13px/1.4 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--teal2);margin-bottom:14px}
+.lead{color:var(--tx2);font-size:18px;max-width:62ch;margin-top:14px}
+.mono{font-family:var(--m)}
+section{padding:96px 0}
+.alt{background:var(--bg2)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(16,20,24,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);font:700 16px var(--h);white-space:nowrap}
+.brand img{width:36px;height:36px;border-radius:6px}
+nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--tx2);text-decoration:none;font-size:14.5px;font-weight:500;padding:12px 10px;white-space:nowrap;border-radius:6px}
+nav a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font:600 15px var(--b);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.pri{background:var(--amber);color:#14110a}
+.btn.pri:hover{background:#e6b457}
+.btn.sec{border-color:var(--teal2);color:var(--tx)}
+.btn.sec:hover{background:var(--petrol)}
+.hd .btn{min-height:40px;padding:0 14px;font-size:14px}
+@media (max-width:980px){
+  .hd{flex-wrap:wrap;height:auto;padding:10px 0 0}
+  .hd .btn{margin-left:auto}
+  nav{order:3;width:100%;margin:4px -10px 0;padding-bottom:4px}
+}
+
+/* hero */
+.hero{padding:72px 0 64px;background:linear-gradient(160deg,var(--bg) 40%,var(--petrol) 140%)}
+.hero .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+.role{font:600 19px/1.4 var(--b);color:var(--tx);margin:16px 0 0}
+.role span{color:var(--tx2);font-weight:500}
+.impact{font-size:20px;line-height:1.55;margin:26px 0 14px;max-width:40ch}
+.plain{border-left:3px solid var(--teal);padding:4px 0 4px 16px;color:var(--tx2);max-width:52ch}
+.plain b{color:var(--tx)}
+.loc{font:500 14px var(--m);color:var(--tx2);margin:18px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.photo{position:relative}
+.photo img{border-radius:14px;border:1px solid var(--teal);aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;width:100%}
+.seal{position:absolute;left:-18px;bottom:22px;background:var(--petrol);border:1px solid var(--teal);border-radius:10px;padding:12px 16px;max-width:250px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.seal b{display:block;font:700 22px var(--m);color:var(--amber)}
+.seal span{font-size:13.5px;line-height:1.4;color:var(--tx)}
+@media (max-width:860px){
+  .hero .grid{grid-template-columns:1fr;gap:36px}
+  .photo{max-width:420px;margin:0 auto}
+  .seal{left:12px}
+}
+
+/* numbers */
+.nums{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:44px 0}
+.nums .row{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.num b{display:block;font:700 clamp(34px,4.4vw,46px)/1 var(--m);color:var(--amber)}
+.num strong{display:block;font-weight:600;margin:10px 0 4px}
+.num span{color:var(--tx2);font-size:15px;line-height:1.45;display:block}
+@media (max-width:860px){.nums .row{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.nums .row{grid-template-columns:1fr}}
+
+/* case feiras */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.caseimg{border-radius:12px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}
+.simple{font-size:19px;line-height:1.6;margin-top:22px}
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:48px 0 8px;list-style:none;padding:0;counter-reset:s}
+.route li{position:relative;padding-top:30px;padding-right:12px;counter-increment:s}
+.route li::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:var(--teal)}
+.route li::after{content:counter(s);position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--amber);font:700 0/0 var(--m)}
+.route li:last-child::before{right:auto;width:0}
+.route b{display:block;font:700 16px var(--h)}
+.route span{font-size:14px;color:var(--tx2);line-height:1.45;display:block;margin-top:4px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:26px}
+.box.after{border-color:var(--teal);background:linear-gradient(180deg,rgba(20,107,115,.16),var(--bg2))}
+.box h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.box ul{margin:0;padding-left:20px;color:var(--tx2)}
+.box li{margin:7px 0}
+.box li b{color:var(--tx);font-weight:600}
+.tag{display:inline-block;align-self:flex-start;font:700 11.5px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px;border-radius:5px;border:1px solid var(--line);color:var(--tx2)}
+.tag.ok{border-color:var(--teal2);color:var(--teal2)}
+.tag.am{border-color:var(--amber);color:var(--amber)}
+.techline{margin-top:22px;color:var(--tx2);font-size:15.5px;border-top:1px dashed var(--line);padding-top:16px}
+.techline b{color:var(--tx);font:600 12.5px var(--m);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
+.award{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:28px}
+.prize{background:var(--petrol);border:1px solid var(--teal);border-radius:12px;padding:28px}
+.prize .big{font:700 40px/1 var(--m);color:var(--amber)}
+.prize p{margin:12px 0 0}
+.quote{border-radius:12px;padding:28px;border:1px solid var(--line);background:var(--bg2);margin:0}
+.quote p{font:700 22px/1.35 var(--h);margin:0 0 14px}
+.quote cite{font-style:normal;color:var(--tx2);font-size:14.5px}
+@media (max-width:860px){
+  .split,.ba,.award{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr;gap:4px}
+  .route li{padding:0 0 18px 34px}
+  .route li::before{top:18px;bottom:-2px;left:8px;right:auto;width:2px;height:auto}
+  .route li:last-child::before{display:none}
+}
+
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:40px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.alt .card{background:var(--bg)}
+.card .fig{font:700 44px/1 var(--m);color:var(--amber)}
+.card .fig small{font-size:15px;color:var(--tx2);font-weight:500;margin-left:6px}
+.card p.s{font-size:16.5px;margin:0}
+.card .t{color:var(--tx2);font-size:15px;margin:0;border-top:1px dashed var(--line);padding-top:14px}
+.card .t b{color:var(--tx);font:600 12px var(--m);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 17px var(--m)}
+.code s{color:var(--tx2);text-decoration-color:#d06a5a;text-decoration-thickness:2px}
+.code .arrow{color:var(--teal2)}
+.code .seg{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.code .seg i{font:500 11px var(--b);font-style:normal;color:var(--tx2)}
+.code .seg em{font-style:normal;background:var(--petrol);border:1px solid var(--teal);color:var(--tx);padding:6px 9px;border-radius:5px}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
+.tool{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tool .media{aspect-ratio:16/8;background:var(--petrol);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.tool .media img{width:100%;height:100%;object-fit:cover}
+.tool .body{padding:26px;display:flex;flex-direction:column;gap:12px}
+.tool .t{color:var(--tx2);font-size:15px;margin:0;border-top:1px dashed var(--line);padding-top:12px}
+.tool .t b{color:var(--tx);font:600 12px var(--m);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ico{width:100%;height:100%;padding:26px}
+.rule{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:var(--petrol);border:1px solid var(--teal);border-radius:12px;padding:20px 24px}
+.rule b{color:var(--amber);font:700 13px var(--m);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding-top:3px}
+@media (max-width:860px){.tools{grid-template-columns:1fr}.rule{flex-direction:column;gap:6px}}
+
+/* indicators */
+.ind{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;margin-top:40px}
+.ind .caseimg{aspect-ratio:16/10}
+.kpis{display:grid;gap:16px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.kpi h3{font-size:18px;margin-bottom:8px}
+.kpi h3 .mono{color:var(--teal2);font-size:14px;margin-left:6px}
+.kpi p{color:var(--tx2);font-size:15.5px;margin:0}
+.kpi p b{color:var(--tx);font-weight:600}
+.formula{margin-top:10px;font:500 13.5px var(--m);color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:inline-block}
+.sem{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sem span{font:600 13px var(--m);padding:6px 10px;border-radius:5px;color:#0e1316}
+@media (max-width:860px){.ind{grid-template-columns:1fr}}
+
+/* skills */
+.sk{margin-top:36px;border-top:1px solid var(--line)}
+.skr{display:grid;grid-template-columns:.7fr 1.3fr 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line)}
+.skr h3{font-size:18px}
+.skr p{margin:0;font-size:16px}
+.skr .base{color:var(--tx2);font-size:14.5px}
+.skr .base b{display:block;font:600 11.5px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--teal2);margin-bottom:4px}
+@media (max-width:860px){.skr{grid-template-columns:1fr;gap:8px}}
+
+/* timeline */
+.tl2{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;margin-top:40px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--teal);margin-left:8px}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li::before{content:"";position:absolute;left:-9px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--amber)}
+.tl .d{font:700 13.5px var(--m);color:var(--amber)}
+.tl h3{font-size:17.5px;margin:4px 0}
+.tl p{margin:0;color:var(--tx2);font-size:15px}
+.tl li.now::before{background:var(--amber)}
+.edu h3{font-size:18px;margin:0 0 12px}
+.edu ul{list-style:none;margin:0 0 30px;padding:0}
+.edu li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.edu li span{display:block;color:var(--tx2);font-size:14px}
+@media (max-width:860px){.tl2{grid-template-columns:1fr;gap:20px}}
+
+/* contact */
+.contact{background:var(--petrol);border-top:1px solid var(--teal)}
+.contact .in{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.contact p{color:var(--tx2);font-size:18px;margin-top:14px}
+@media (max-width:860px){.contact .in{grid-template-columns:1fr}}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--tx2)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer img{width:28px;height:28px;border-radius:5px}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in hd">
+    <a class="brand" href="#topo"><img src="img/monograma-kb.png" alt="" width="36" height="36">Kelvin Barbosa da Silva</a>
+    <nav aria-label="Seções">
+      <a href="#case">Case principal</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#ferramentas">Ferramentas com IA</a>
+      <a href="#indicadores">Indicadores</a>
+      <a href="#competencias">Competências</a>
+      <a href="#trajetoria">Trajetória</a>
+    </nav>
+    <a class="btn pri" href="#contato">Falar comigo</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="in grid">
+    <div>
+      <div class="eyebrow">Logística · Operações · Transportes</div>
+      <h1>Kelvin Barbosa da Silva</h1>
+      <p class="role">Analista de Operações Logísticas Pleno <span>· próximo passo: inteligência operacional e liderança em Logística</span></p>
+      <p class="impact">Quase 10 anos de logística, do chão da operação à análise. Transformo os dados da operação em indicadores claros, redesenho processos que não têm padrão e acompanho a implantação em campo, com apoio de inteligência artificial.</p>
+      <p class="plain"><b>Na prática:</b> faço o estoque bater com o sistema, organizo o que está sem padrão e mostro em números onde a operação está perdendo, e o que fazer a respeito.</p>
+      <p class="loc">Guarulhos, SP · atuação em São Paulo e Grande SP</p>
+      <div class="ctas">
+        <a class="btn pri" href="#case">Ver o case principal</a>
+        <a class="btn sec" href="https://www.linkedin.com/in/kelvin-silva-48394b247" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="img/hero-kelvin.jpg" alt="Kelvin Barbosa da Silva de braços cruzados em um centro de distribuição" width="720" height="1280">
+      <div class="seal"><b>Top 20</b><span>Entre os 20 vencedores do prêmio interno da empresa, único da Logística</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="nums">
+  <div class="in row">
+    <div class="num"><b data-to="37" data-suf=" mil+">37 mil+</b><strong>peças transferidas</strong><span>contadas, conferidas e levadas de uma unidade para outra sem perder o controle</span></div>
+    <div class="num"><b data-to="1611" data-fmt="1">1.611</b><strong>tipos de item diferentes</strong><span>na mesma transferência, cada um conciliado com o sistema</span></div>
+    <div class="num"><b data-to="537">537</b><strong>endereços de estoque</strong><span>prateleiras e gavetas mapeadas e recodificadas num padrão único</span></div>
+    <div class="num"><b>~10 anos</b><strong>de logística e transporte</strong><span>desde 2017, do operador ao analista</span></div>
+  </div>
+</div>
+
+<section id="case">
+  <div class="in">
+    <div class="split rv">
+      <div>
+        <div class="eyebrow">Case principal · Feiras industriais</div>
+        <h2>Um processo sem padrão virou uma rota com conferência em cada etapa</h2>
+        <p class="simple">As grandes feiras do setor (Exposibram e Automec) saíam sem padrão: o material era separado e embalado sem conferência, e só depois alguém gerava a papelada a partir de uma lista. Assumi a condução logística e fiscal das feiras e redesenhei o fluxo inteiro, com conferência em cada etapa. <b>Resultado: menos erro, divergência avisada na hora e estande montado mais rápido.</b></p>
+      </div>
+      <img class="caseimg" src="img/case-feiras-industriais.jpg" alt="Estande de feira industrial com engrenagens e peças em exposição" loading="lazy" width="1200" height="571">
+    </div>
+
+    <ol class="route rv" aria-label="Fluxo criado para as feiras">
+      <li><b>Separação</b><span>depois de checar se o item está disponível</span></li>
+      <li><b>Romaneio</b><span>a lista oficial do que vai no transporte</span></li>
+      <li><b>Conferência</b><span>feita por outra pessoa, contra o romaneio</span></li>
+      <li><b>Despacho</b><span>nota fiscal emitida a partir do que foi separado</span></li>
+      <li><b>Retorno</b><span>avarias registradas e devolução tratada</span></li>
+    </ol>
+
+    <div class="ba rv">
+      <div class="box">
+        <h3><span class="tag">Antes</span> Como era</h3>
+        <ul>
+          <li>Separação seguia direto para a embalagem, sem conferência.</li>
+          <li>Ninguém checava a disponibilidade nem avisava o Marketing.</li>
+          <li>Romaneio e nota fiscal gerados depois, a partir de uma lista solta.</li>
+        </ul>
+      </div>
+      <div class="box after">
+        <h3><span class="tag ok">Depois</span> O fluxo que criei</h3>
+        <ul>
+          <li><b>Controle cruzado:</b> quem emite o romaneio não é quem confere.</li>
+          <li><b>Divergências avisadas em tempo real</b> ao Marketing, e documentadas.</li>
+          <li><b>Volumes identificados</b> por peso ou planograma (o mapa de onde cada item vai no estande): montagem mais rápida.</li>
+          <li><b>Nota fiscal</b> emitida a partir do que foi realmente separado.</li>
+          <li><b>No retorno,</b> avarias registradas para a Qualidade e devolução a fornecedores tratada.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="techline rv"><b>Para o gestor</b>Reaproveitei o padrão de conferência que já funcionava nos pedidos, em vez de criar um processo paralelo. A expedição confere contra o romaneio, e o fiscal emite a nota a partir dele.</p>
+
+    <div class="award rv">
+      <div class="prize">
+        <div class="eyebrow" style="color:var(--amber)">Reconhecimento</div>
+        <div class="big">Top 20</div>
+        <p><b>Programa interno de reconhecimento da empresa, 2026:</b> entre os 20 vencedores de toda a companhia e o único representante da Logística, pelo redesenho do processo das feiras.</p>
+      </div>
+      <blockquote class="quote">
+        <p>“Trabalho sensacional, organizado, comunicação assertiva e detalhes.”</p>
+        <cite>Gerente de Marketing, por e-mail, depois da primeira feira sob minha condução</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" class="alt">
+  <div class="in">
+    <div class="eyebrow">Projetos de processo</div>
+    <h2>Projetos que deixam o ganho de pé</h2>
+    <p class="lead">Não basta organizar uma vez. O ponto é deixar um padrão que continua funcionando quando eu não estou olhando.</p>
+    <div class="cards">
+      <article class="card rv">
+        <span class="tag ok">Concluído</span>
+        <div class="fig">37 mil+<small>peças</small></div>
+        <h3>Transferência de estoque entre unidades</h3>
+        <p class="s">Mover mais de 37 mil peças de uma unidade para outra sem perder nada no caminho. Conduzi a transferência contando, reconferindo e tratando cada diferença entre o que o sistema dizia e o que existia de verdade.</p>
+        <p class="t"><b>Detalhe técnico</b>Mais de 37 mil unidades e 1.611 tipos de item, com conciliação por produto e fornecedor, contagem, recontagem e tratamento de divergências.</p>
+        <!-- [completar, se quiser divulgar: prazo da operação e acurácia final] -->
+      </article>
+      <article class="card rv">
+        <span class="tag am">Em andamento · proposta minha, aprovada pela gerência</span>
+        <div class="fig">537<small>endereços</small></div>
+        <h3>Padronização do endereçamento do estoque</h3>
+        <p class="s">Cada prateleira e gaveta tinha um código sem ordem: achar um item dependia de quem conhecia o lugar. Mapeei 537 locações e criei um endereço padrão, para qualquer pessoa encontrar o item sem se perder.</p>
+        <div class="code" aria-label="Código antigo SUR114C03 vira U01, 001, 003">
+          <s>SUR114C03</s><span class="arrow">→</span>
+          <span class="seg"><em>U01</em><i>rua</i></span>
+          <span class="seg"><em>001</em><i>módulo</i></span>
+          <span class="seg"><em>003</em><i>nível</i></span>
+        </div>
+        <p class="t"><b>Detalhe técnico</b>108 porta-paletes e 429 gaveteiros com código de 11 caracteres fixos, pronto para cadastro no WMS (o sistema que controla onde cada item está guardado) ou no ERP (o sistema de gestão da empresa).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ferramentas">
+  <div class="in">
+    <div class="eyebrow">Ferramentas com IA</div>
+    <h2>Quando o processo não tem a ferramenta, eu construo</h2>
+    <p class="lead">Ferramentas, apps e portais que desenvolvo com inteligência artificial como apoio.</p>
+    <div class="rule rv"><b>Regra de ouro</b><span>A IA executa. A direção, as regras do negócio e a conferência dos números são minhas.</span></div>
+
+    <div class="tools">
+      <article class="tool rv">
+        <div class="media"><img src="img/case-auditoria.jpg" alt="Tablet com checklist de auditoria em um armazém" loading="lazy" width="1200" height="571"></div>
+        <div class="body">
+          <span class="tag ok">Aprovado em 12/2026 · implantação em 01/2027</span>
+          <h3>App de auditoria de organização do estoque</h3>
+          <p>Duas auditorias de organização do estoque viraram um app só. E tem uma regra que muda o jogo: se o auditor reprova um item, ele é obrigado a dizer qual é o problema e onde ele está. O dado já nasce pronto para virar correção, e não só uma nota baixa esquecida.</p>
+          <p class="t"><b>Detalhe técnico</b>Unifica as auditorias de 5S (método japonês de organização e disciplina do ambiente de trabalho) e de Organização de Estoque. Nota de 0 a 100 nos 6 sentidos do 5S, no ambiente e na locação. Avaliação negativa exige justificativa, local e foto, com prazo de correção de 7 dias.</p>
+        </div>
+      </article>
+
+      <article class="tool rv">
+        <div class="media" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 400 200"><g fill="none" stroke="#2A9D8F" stroke-width="2"><circle cx="200" cy="100" r="80" opacity=".35"/><circle cx="200" cy="100" r="52" opacity=".55"/><circle cx="200" cy="100" r="24"/></g><path d="M200 100 L268 58" stroke="#D9A441" stroke-width="3"/><g font-family="JetBrains Mono,monospace" font-size="13" fill="#EDEFF1"><text x="30" y="46">Câmbio</text><text x="300" y="46">Commodities</text><text x="30" y="170">Logística</text><text x="300" y="170">Clientes</text></g><g fill="#D9A441"><circle cx="268" cy="58" r="5"/><circle cx="150" cy="132" r="4" fill="#2A9D8F"/><circle cx="236" cy="140" r="4" fill="#2A9D8F"/></g></svg>
+        </div>
+        <div class="body">
+          <span class="tag am">Em desenvolvimento · em equipe</span>
+          <h3>Radar Estratégico de Supply Chain</h3>
+          <p>Um portal que junta num lugar só os sinais de fora que afetam as decisões da empresa: câmbio, preço de commodities (matérias-primas cotadas em bolsa), cenário de transporte e comércio exterior e notícias dos clientes. A área decide com o contexto na tela, sem caçar informação em dez lugares.</p>
+          <p class="t"><b>Detalhe técnico</b>Portal web construído em equipe, com módulos de câmbio, commodities, logística e comércio exterior e notícias de clientes.</p>
+        </div>
+      </article>
+
+      <article class="tool rv">
+        <div class="media" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 400 200"><rect x="70" y="30" width="80" height="140" rx="12" fill="none" stroke="#2A9D8F" stroke-width="2.5"/><rect x="84" y="52" width="52" height="68" rx="3" fill="#146B73" opacity=".5"/><path d="M92 104 q10 -16 18 -2 t18 -6" stroke="#EDEFF1" stroke-width="2" fill="none"/><path d="M175 100 h70" stroke="#D9A441" stroke-width="3"/><path d="M237 92 l10 8 -10 8" stroke="#D9A441" stroke-width="3" fill="none"/><path d="M270 50 h56 l20 20 v90 h-76z" fill="none" stroke="#2A9D8F" stroke-width="2.5"/><text x="284" y="122" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#EDEFF1">PDF</text></svg>
+        </div>
+        <div class="body">
+          <span class="tag">Em concepção · ainda não está em uso</span>
+          <h3>Canhoto Digital</h3>
+          <p>O canhoto é o papel assinado que prova que a entrega chegou. Hoje ele se perde, e alguém procura em pasta física. A ideia: o motorista fotografa o canhoto assinado no celular, a foto vira PDF e chega na empresa na hora.</p>
+          <p class="t"><b>Detalhe técnico</b>Digitalização pelo celular, conversão em PDF e envio imediato para a empresa.</p>
+        </div>
+      </article>
+
+      <article class="tool rv">
+        <div class="media" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 400 200"><rect x="60" y="34" width="280" height="132" rx="10" fill="none" stroke="#2A9D8F" stroke-width="2.5"/><path d="M60 60 h280" stroke="#2A9D8F" stroke-width="2"/><g fill="#2A9D8F"><circle cx="76" cy="47" r="4"/><circle cx="90" cy="47" r="4"/><circle cx="104" cy="47" r="4"/></g><g fill="#146B73" opacity=".55"><rect x="80" y="76" width="70" height="50" rx="4"/><rect x="165" y="76" width="70" height="50" rx="4"/><rect x="250" y="76" width="70" height="50" rx="4"/></g><rect x="80" y="138" width="110" height="14" rx="3" fill="#D9A441"/></svg>
+        </div>
+        <div class="body">
+          <span class="tag">Projeto próprio · primeiros clientes</span>
+          <h3>Raial Web, meu estúdio de sites e apps</h3>
+          <p>Meu negócio próprio para pequenas empresas: sites, convites virtuais e vídeos com IA, e uma plataforma com catálogo, pedidos e agenda num link só. É onde coloco em prática o que estudo de IA, já com os primeiros clientes.</p>
+          <p class="t"><b>Detalhe técnico</b>Plataforma com catálogo, pedidos e agenda em GitHub Pages e Supabase (banco de dados na nuvem).</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="indicadores" class="alt">
+  <div class="in">
+    <div class="eyebrow">Indicadores</div>
+    <h2>Os números que acompanho todo mês</h2>
+    <p class="lead">Painéis em Excel e Power BI para o estoque de todo o país: quanto tempo leva para analisar cada diferença, se o estoque físico bate com o sistema e por que pedidos são cancelados. KPI é o indicador-chave: o número que a gestão olha para decidir.</p>
+    <div class="ind">
+      <img class="caseimg rv" src="img/case-ia-dados-dashboard.jpg" alt="Monitor com painel de indicadores logísticos em um escritório de armazém (imagem ilustrativa)" loading="lazy" width="1200" height="571">
+      <div class="kpis">
+        <div class="kpi rv">
+          <h3>Prazo de análise de inventário <span class="mono">SLA 20 dias</span></h3>
+          <p>SLA é o prazo combinado para resolver. Cada divergência (diferença entre o que foi contado e o que o sistema diz) tem até 20 dias para ser analisada. <b>Prioridade para itens acima de R$ 2.000, e todos os itens são analisados: nenhum fica esquecido na fila.</b></p>
+          <div class="sem"><span style="background:#4caf7d">até 9 dias</span><span style="background:#D9A441">10 a 19 dias</span><span style="background:#d06a5a">20 dias ou mais</span></div>
+        </div>
+        <div class="kpi rv">
+          <h3>O item confere? <span class="mono">ILA</span></h3>
+          <p>Mede quanto do que foi contado bate com o saldo do sistema.</p>
+          <div class="formula">1 − itens com divergência ÷ posições inventariadas</div>
+        </div>
+        <div class="kpi rv">
+          <h3>Está no lugar certo? <span class="mono">IRA</span></h3>
+          <p>Mede se o item está guardado onde o sistema diz que ele está.</p>
+          <div class="formula">1 − locações com divergência ÷ posições inventariadas</div>
+        </div>
+        <div class="kpi rv">
+          <h3>Por que pedidos são cancelados? <span class="mono">Pareto</span></h3>
+          <p>Todo mês, um ranking das causas de cancelamento, da mais frequente para a menos, por motivo, filial, departamento e autor. <b>Em linguagem simples: descobrir por que os pedidos caem e atacar primeiro a causa maior</b>, com a ação formalizada junto à coordenação.</p>
+        </div>
+        <!-- [completar se quiser divulgar: valor de ILA/IRA de um mês de referência] -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competencias">
+  <div class="in">
+    <div class="eyebrow">Competências</div>
+    <h2>O que entrego, e de onde vem a base</h2>
+    <div class="sk">
+      <div class="skr rv"><h3>Dados e indicadores</h3><p>Indicadores mensais de estoque, acurácia nacional, prazo de análise e ranking de cancelamentos em Excel e Power BI.</p><p class="base"><b>Base</b>Estatística e análise de dados (formação em IA) · Power BI: indicadores</p></div>
+      <div class="skr rv"><h3>Processos</h3><p>Desenho do processo de ponta a ponta, das feiras e da análise de inventário: como ele é hoje e como passa a ser, com implantação em campo.</p><p class="base"><b>Base</b>BPMN (a linguagem padrão de desenho de processos) · Lean Six Sigma Yellow Belt</p></div>
+      <div class="skr rv"><h3>Projetos</h3><p>Vários projetos ao mesmo tempo, com piloto antes de expandir e uma meta clara para cada um.</p><p class="base"><b>Base</b>Fundamentos da Gestão de Projetos · Scrum, Kanban e Lean (métodos de organizar o trabalho em ciclos curtos e quadros visuais)</p></div>
+      <div class="skr rv"><h3>Operação e transporte</h3><p>Quase 10 anos, da base à análise: inventário, expedição, romaneio, sistemas de armazém e de transporte.</p><p class="base"><b>Base</b>Prática na FedEx e na indústria · WMS (sistema do armazém) e TMS (sistema do transporte)</p></div>
+      <div class="skr rv"><h3>Inteligência artificial</h3><p>Relatórios estruturados com IA e conferidos contra a base de dados; apps e portais construídos com IA.</p><p class="base"><b>Base</b>Tecnólogo em Inteligência Artificial, em andamento · sistemas inteligentes</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="trajetoria" class="alt">
+  <div class="in">
+    <div class="eyebrow">Trajetória</div>
+    <h2>Do chão da operação à análise</h2>
+    <p class="lead">Quatro cargos em sete anos na FedEx, subindo de operador a assistente. Depois, o salto para análise, processos e projetos.</p>
+    <div class="tl2">
+      <ol class="tl">
+        <li class="rv"><span class="d">2017</span><h3>Operador de Serviço Logístico · FedEx, Guarulhos</h3><p>Recebimento, armazenagem, expedição e conferência fiscal. Onde aprendi como a mercadoria realmente se move.</p></li>
+        <li class="rv"><span class="d">2019</span><h3>Conferente de Operação Logística · FedEx, Guarulhos</h3><p>Conferência, logística reversa (o caminho de volta das devoluções) e inventários rotativos.</p></li>
+        <li class="rv"><span class="d">2021</span><h3>Auxiliar de Operação Logística · FedEx, Cajamar</h3><p>Metas, produtividade e liderança operacional.</p></li>
+        <li class="rv"><span class="d">2021 – 2024</span><h3>Assistente de Logística e Transporte · FedEx, Guarulhos</h3><p>Indicadores, inventários, qualidade e gestão de pessoas.</p></li>
+        <li class="rv now"><span class="d">2024 – hoje</span><h3>Analista de Operações Logísticas Pleno · GHT, CD São Paulo</h3><p>Estoque, indicadores, processos e projetos; responsável pelas grandes feiras.</p></li>
+      </ol>
+      <div class="edu">
+        <h3>Formação</h3>
+        <ul>
+          <li>Tecnólogo em Inteligência Artificial<span>Universidade Cruzeiro do Sul, EAD · em andamento, conclusão prevista em 2028</span></li>
+          <li>Estudos em Logística<span>Universidade Eniac · 2022 a 2024</span></li>
+        </ul>
+        <h3>Certificações e cursos</h3>
+        <ul>
+          <li>Lean Six Sigma Yellow Belt<span>FM2S · 2026</span></li>
+          <li>Fundamentos da Gestão de Projetos<span>FM2S · 2026</span></li>
+          <li>Power BI: indicadores (KPIs)<span>Empower Data · 2023</span></li>
+          <li>QDM: gestão da qualidade<span>FedEx · 2021</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="in">
+    <div>
+      <div class="eyebrow">Contato</div>
+      <h2>Vamos conversar sobre os próximos projetos</h2>
+      <p>Posso apresentar cada case em detalhe, com fluxos, critérios e números.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn pri" href="https://www.linkedin.com/in/kelvin-silva-48394b247" target="_blank" rel="noopener">Falar pelo LinkedIn</a>
+      <a class="btn sec" id="mail" href="#contato">Enviar e-mail</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <img src="img/monograma-kb.png" alt="" width="28" height="28">
+    <span>Kelvin Barbosa da Silva · Guarulhos, SP · 2026</span>
+    <span>Imagens ilustrativas geradas com inteligência artificial.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var m=document.getElementById('mail');
+  var u=['klvn','kelvin'].join('_'), d=['hotmail','com'].join('.');
+  m.addEventListener('click',function(e){e.preventDefault();location.href='mailto:'+u+'@'+d+'?subject='+encodeURIComponent('Contato pelo portfólio');});
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
